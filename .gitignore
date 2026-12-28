@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.dev/
+data/
+*.db
+*.db-*
+*.tsbuildinfo
+*.log
+.env
+.DS_Store
+.idea/
+.vscode/

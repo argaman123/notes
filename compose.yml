@@ -1,0 +1,9 @@
+services:
+  notes:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    image: notes
+    ports: ["8185:8000"]
+    volumes: ["./data:/data"] # notes.db lives here; back this folder up
+    restart: unless-stopped
