@@ -77,9 +77,9 @@ export function SignIn({ state, onSignedIn }: { state: AuthState | null; onSigne
     <div className="fixed inset-x-0 top-0 flex flex-col items-center justify-center bg-background px-[22px]"
       style={{ height: vp.height, transform: `translateY(${vp.offsetTop}px)` }}>
       <div className="flex w-full max-w-[380px] flex-col items-center gap-2.5">
-        {/* The app icon's mark (Lines), on a dark tile */}
-        <div className="flex size-16 flex-col justify-center gap-[5px] rounded-[19px] bg-surface px-[15px]">
-          <span className="h-[6.5px] w-full rounded-full bg-primary" /><span className="h-[5px] w-full rounded-full bg-[#d9d9d9]" /><span className="h-[5px] w-[65%] rounded-full bg-[#d9d9d9]" />
+        {/* The app icon's mark, on a dark tile */}
+        <div className="flex size-16 flex-col justify-center gap-[5px] rounded-[19px] bg-surface px-[13px]">
+          <span className="h-[7px] w-full rounded-full bg-[#dde1e6]" /><span className="h-[7px] w-full rounded-full bg-[#dde1e6]" /><span className="h-[7px] w-[53%] rounded-full bg-primary" />
         </div>
         <h1 className="text-[34px] font-bold tracking-[-0.6px]">Notes</h1>
         <p className="text-[14px] text-muted-foreground">{first ? 'Choose a password for your notes' : 'Welcome back'}</p>

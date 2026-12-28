@@ -1,21 +1,22 @@
-// Renders the app icon (Lines: black, a cyan line over two light ones) to PNGs with WebKit.
+// Renders the app icon (two light lines, then a short teal one, on black) to PNGs with WebKit.
 import { fileURLToPath } from 'node:url'
 import { webkit } from 'playwright'
-const svg = (scale) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0B0B0B"/>
-  <g transform="translate(50 50) scale(${scale}) translate(-50 -49)">
-    <rect x="24" y="30" width="52" height="10" rx="5" fill="#2BC4C4"/>
-    <rect x="24" y="46" width="52" height="8" rx="4" fill="#D9D9D9"/>
-    <rect x="24" y="60" width="34" height="8" rx="4" fill="#D9D9D9"/>
+const svg = (scale, round) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="${round ? 22.5 : 0}" fill="#0B0B0B"/>
+  <g transform="translate(50 50) scale(${scale}) translate(-50 -50)">
+    <rect x="20" y="26.5" width="60" height="11" rx="5.5" fill="#DDE1E6"/>
+    <rect x="20" y="44.5" width="60" height="11" rx="5.5" fill="#DDE1E6"/>
+    <rect x="20" y="62.5" width="32" height="11" rx="5.5" fill="#2BC4C4"/>
   </g></svg>`
 const out = fileURLToPath(new URL('../public/', import.meta.url))
 const browser = await webkit.launch()
 const page = await browser.newPage()
-// Maskable icons may be cropped to a circle, so their mark stays inside the middle 80%.
-for (const [name, size, scale] of [['icon-512.png', 512, 1], ['icon-192.png', 192, 1], ['apple-touch-icon.png', 180, 1], ['icon-maskable-512.png', 512, 0.8]]) {
+// Computers show an icon as it is, so those have their own round corners. Phones cut the shape themselves: the Apple
+// and maskable ones are full squares, and a maskable one may become a circle, so its mark stays in the middle 80%.
+for (const [name, size, scale, round] of [['icon-512.png', 512, 1, true], ['icon-192.png', 192, 1, true], ['apple-touch-icon.png', 180, 1, false], ['icon-maskable-512.png', 512, 0.8, false]]) {
   await page.setViewportSize({ width: size, height: size })
-  await page.setContent(`<style>html,body{margin:0;background:#0B0B0B}svg{display:block;width:${size}px;height:${size}px}</style>${svg(scale)}`)
-  await page.screenshot({ path: out + name })
+  await page.setContent(`<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg(scale, round)}`)
+  await page.screenshot({ path: out + name, omitBackground: true })
 }
 await browser.close()
 console.log('icons written')
